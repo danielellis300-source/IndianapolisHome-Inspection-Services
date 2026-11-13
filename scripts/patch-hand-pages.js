@@ -15,7 +15,7 @@ const fs = require('fs');
 const path = require('path');
 const config = require('./site-config');
 const articles = require('./blog-data');
-const { renderIconTags, escapeHtml } = require('./template');
+const { renderIconTags, escapeHtml, renderHeroPrice, renderPricingSection, renderMobileCallBar } = require('./template');
 
 const ROOT = path.join(__dirname, '..');
 
@@ -91,6 +91,41 @@ function renderBreadcrumbSchema(content, file) {
 `;
 }
 
+// Replaces a marker-wrapped block in place, or inserts it with `insert` the
+// first time. Keeps every conversion block re-runnable.
+function upsertBlock(content, name, html, insert, log) {
+  const existing = new RegExp(`<!-- ${name}:start -->[\\s\\S]*?<!-- ${name}:end -->`);
+  if (existing.test(content)) return content.replace(existing, () => html.trim());
+  const next = insert(content, html);
+  log.push(next === content ? `WARNING ${name} not inserted` : name);
+  return next;
+}
+
+// Hero price line, flat-rate Pricing section, Pricing nav link, mobile call
+// bar, and the stylesheet they need (assets/conversion.css).
+function applyConversionBlocks(content, cityName, log) {
+  if (!content.includes('/assets/conversion.css')) {
+    const before = content;
+    content = content.replace(/(\n?[ \t]*)<\/head>/, '$1  <link rel="stylesheet" href="/assets/conversion.css" />$1</head>');
+    log.push(content === before ? 'WARNING conversion.css not linked' : 'conversion.css');
+  }
+
+  if (!content.includes('<a href="#pricing">Pricing</a>')) {
+    content = content.replace(/(<a href="#services">Services<\/a>)(\s*)/, '$1$2<a href="#pricing">Pricing</a>$2');
+  }
+
+  content = upsertBlock(content, 'hero-price', renderHeroPrice(), (c, html) =>
+    c.replace(/(<div class="hero-actions">[\s\S]*?<\/div>)/, (m) => `${m}\n        ${html}`), log);
+
+  content = upsertBlock(content, 'pricing', renderPricingSection(cityName), (c, html) =>
+    c.replace(/(<section class="section" id="services">[\s\S]*?<\/section>)/, (m) => `${m}\n\n  ${html}`), log);
+
+  content = upsertBlock(content, 'mobile-cta-bar', renderMobileCallBar('#quote'), (c, html) =>
+    c.replace(/(\n?)([ \t]*)<\/body>/, (m, nl) => `${nl}${html}\n</body>`), log);
+
+  return content;
+}
+
 function patchFile(file, city) {
   const filePath = path.join(ROOT, file);
   const raw = fs.readFileSync(filePath, 'utf8');
@@ -136,6 +171,8 @@ function patchFile(file, city) {
       log.push(content === before ? 'WARNING guides not inserted' : 'guides');
     }
   }
+
+  content = applyConversionBlocks(content, city ? city.name : config.addressLocality, log);
 
   if (hadCRLF) content = content.replace(/\n/g, '\r\n');
   log.filter(l => l.startsWith('WARNING')).forEach(w => console.log(`${w} in ${file}`));

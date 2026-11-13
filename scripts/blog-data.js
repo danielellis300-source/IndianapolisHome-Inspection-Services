@@ -425,42 +425,57 @@ module.exports = [
 // 10
 {
   slug: "indiana-home-inspector-licensing-explained",
-  title: "Is Indiana Home Inspector Licensing Required? What Credentials Actually Matter",
+  title: "Do Home Inspectors Need a License in Indiana? What Buyers Should Check",
   metaTitle: "Indiana Home Inspector Licensing Explained",
-  metaDescription: "Indiana doesn't require a state home inspector license. Here's what credentials, certifications, and insurance actually matter when hiring one.",
+  metaDescription: "Indiana requires home inspectors to be state-licensed. Here's what the license involves, the insurance it requires, and how to verify an inspector in two minutes.",
   category: "Indiana Regulations",
-  date: "2026-07-23",
+  date: "2026-11-12",
   relatedSlugs: ["how-to-choose-a-home-inspector-in-indianapolis", "questions-to-ask-a-home-inspector-before-hiring", "home-inspection-cost-indianapolis"],
-  intro: `<p>Unlike states such as Texas or Illinois, Indiana does not currently require home inspectors to hold a specific state-issued license. That surprises a lot of buyers when they first hear it — and it means the burden of vetting an inspector's actual qualifications falls more heavily on you than it would in a licensed state where a baseline is set for everyone.</p>
-      <p>This gap surprises even experienced buyers who've purchased homes in other states and assumed licensing worked the same way everywhere. It doesn't, and understanding that difference up front changes how you should be vetting an inspector before you ever hand over a deposit.</p>`,
+  intro: `<p>Yes — Indiana requires home inspectors to hold a state license. Licensing is handled by the <strong>Home Inspectors Licensing Board</strong>, part of the Indiana Professional Licensing Agency (PLA), under Indiana Code Title 25, Article 20.2 and the board's rules in 878 IAC 1.</p>
+      <p>That gives every Indiana buyer a baseline to check before booking. A license doesn't guarantee a great inspection, but an inspector without one shouldn't be on your list at all. Here's what the license actually requires, what it doesn't cover, and how to confirm an inspector's status yourself.</p>`,
   sections: [
     {
-      h2: "No statewide license — what that actually means",
-      html: `<p>Because there's no Indiana licensing board setting a minimum bar for home inspectors, anyone can technically hang out a shingle and call themselves one. That doesn't mean quality is purely a coin flip — most serious inspectors in the Indianapolis market pursue independent certification anyway, since it's how they demonstrate credibility to buyers and agents — but it does mean the credentials-checking step that a license would otherwise handle for you needs to happen on your end instead.</p>`
+      h2: "What it takes to get an Indiana home inspector license",
+      html: `<p>According to the PLA, applicants licensed by examination must:</p>
+      <ul>
+        <li>Have a high school diploma or GED.</li>
+        <li>Complete a <strong>board-approved pre-licensing training course</strong> and submit the certificate of completion.</li>
+        <li>Pass the <strong>National Home Inspector Examination</strong>, administered by the Examination Board of Professional Home Inspectors (EBPHI).</li>
+        <li>Carry <strong>general liability insurance of at least $100,000</strong>, with the certificate issued in the inspector's own name — not just the company's.</li>
+      </ul>
+      <p>The application asks about past violations, and anyone answering yes has to provide a written explanation and court documents.</p>`
     },
     {
-      h2: "The certifications worth looking for",
-      html: `<p>Two national organizations set the bar in the absence of state licensing: <strong>InterNACHI</strong> (International Association of Certified Home Inspectors) and <strong>ASHI</strong> (American Society of Home Inspectors). Both require members to pass an exam, follow a defined standards of practice, and complete ongoing continuing education. An inspector who holds one of these certifications has voluntarily opted into a standard that Indiana law doesn't actually require — which tells you something meaningful about how seriously they take the work.</p>`
+      h2: "Keeping the license active",
+      html: `<p>Indiana home inspector licenses expire on <strong>October 1 of every odd-numbered year</strong>, so the current cycle runs to October 1, 2027. To renew, inspectors must show proof of their liability insurance and complete <strong>32 hours of continuing education</strong> per two-year cycle. Board rules require at least 75% of those hours to cover core systems: heating and cooling, electrical, plumbing, structure, foundations, roofing, and exterior and interior components.</p>
+      <p>Inspectors licensed for less than two years need fewer hours: 16 if licensed more than 12 months, and none in their first year. An inspector who lets the license lapse has to pay a penalty to renew late, or meet the full reinstatement requirements.</p>`
     },
     {
-      h2: "Insurance matters more than a license would",
-      html: `<p>With no state licensing board to fall back on, insurance coverage becomes your main practical protection if something significant gets missed. Ask directly whether the inspector carries <strong>Errors &amp; Omissions (E&amp;O)</strong> and <strong>general liability</strong> insurance, and don't be shy about asking to see proof before you book. An inspector without E&amp;O coverage has effectively no accountability if a major defect is missed — there's no license to revoke and no state bond to claim against if a dispute happens later.</p>`
+      h2: "How to verify an inspector's license in two minutes",
+      html: `<p>Ask for the inspector's full name and license number before you book, then look it up on the state's free <a href="https://mylicense.in.gov/EVerification/Search.aspx" target="_blank" rel="noopener">license verification search</a>. Confirm two things:</p>
+      <ul>
+        <li>The name on the license matches the person who will actually be inspecting the home, not just the company owner.</li>
+        <li>The license status is active, not expired.</li>
+      </ul>
+      <p>Any legitimate inspector will hand over a license number without hesitation. If someone dodges the question, move on.</p>`
     },
     {
-      h2: "What to ask instead of 'are you licensed?'",
-      html: `<p>Since "are you licensed" isn't really the right question in Indiana, ask these instead: Which certification do you hold, and is it current? How many inspections have you completed? Do you carry E&amp;O and general liability insurance, and can I see proof? Do you offer a sample report I can review before booking? These four questions do the job that a state license would otherwise be doing for you in a different state.</p>`
+      h2: "What the license doesn't cover",
+      html: `<p>The state requires general liability insurance, but its licensing pages say nothing about <strong>Errors &amp; Omissions (E&amp;O)</strong> coverage. E&amp;O is the policy that responds when an inspector misses a defect, as opposed to damaging the property, so it's worth asking about separately and asking to see proof.</p>
+      <p>Licensing also sets a minimum, not a ceiling. Many inspectors add voluntary credentials on top of the license, such as membership in <strong>InterNACHI</strong> or <strong>ASHI</strong>, both of which have their own standards of practice and continuing-education rules. Those are a useful extra signal, but they're in addition to the state license, not a replacement for it.</p>`
     },
     {
-      h2: "Bottom line",
-      html: `<p>The absence of state licensing in Indiana puts more responsibility on buyers to vet who they're hiring — it's not a reason to skip an inspection or assume all inspectors are roughly equal, because in practice they're not. See our full breakdown of <a href="/blog/how-to-choose-a-home-inspector-in-indianapolis">red flags to avoid when choosing an inspector</a> for the complete picture, including a few warning signs that go beyond credentials alone.</p>`
+      h2: "Questions to ask beyond 'are you licensed?'",
+      html: `<p>Once you've confirmed the license, these questions separate a thorough inspector from a box-checker: Do you carry E&amp;O insurance as well as the required general liability? Can I see a sample report? How long will you spend on site for a home this size? Will you go into the crawl space and attic, or look from the hatch? Can I attend? Our <a href="/blog/questions-to-ask-a-home-inspector-before-hiring">full pre-hire question list</a> covers the rest, and our guide to <a href="/blog/how-to-choose-a-home-inspector-in-indianapolis">red flags when choosing an inspector</a> covers the warning signs.</p>`
     },
     {
       h2: "Key takeaways",
       html: `<ul>
-        <li>Indiana does not require a state-issued license for home inspectors, unlike states such as Texas or Illinois.</li>
-        <li>InterNACHI and ASHI certification are the main quality signals to look for in the absence of state licensing.</li>
-        <li>E&amp;O and general liability insurance matter more here than in licensed states, since there's no state board to fall back on.</li>
-        <li>Ask about certification, experience, insurance, and sample reports instead of asking whether an inspector is "licensed."</li>
+        <li>Indiana requires home inspectors to be licensed by the Home Inspectors Licensing Board (IC 25-20.2).</li>
+        <li>A license requires a board-approved course, the National Home Inspector Examination, and at least $100,000 in general liability insurance.</li>
+        <li>Licenses renew every two years, on October 1 of odd-numbered years, with 32 hours of continuing education.</li>
+        <li>Verify any inspector on the state's free license search before you book.</li>
+        <li>E&amp;O insurance isn't part of the state requirement — ask about it separately.</li>
       </ul>`
     }
   ]
@@ -476,11 +491,11 @@ module.exports = [
   category: "Choosing an Inspector",
   date: "2026-07-23",
   relatedSlugs: ["indiana-home-inspector-licensing-explained", "questions-to-ask-a-home-inspector-before-hiring", "home-inspection-cost-indianapolis"],
-  intro: `<p>Since Indiana doesn't license home inspectors, the quality gap between a great inspector and a mediocre one can be wide — and you're the one responsible for telling the difference before you're the one holding the report. Here are the seven warning signs we tell every Indianapolis buyer to watch for.</p>`,
+  intro: `<p>Indiana licenses home inspectors, but a license only sets a minimum — the quality gap between a great inspector and a mediocre one can still be wide — and you're the one responsible for telling the difference before you're the one holding the report. Here are the seven warning signs we tell every Indianapolis buyer to watch for.</p>`,
   sections: [
     {
       h2: "1. No proof of insurance",
-      html: `<p>Any inspector unwilling to show proof of E&amp;O and general liability insurance is a hard pass, no exceptions. Without it, you have essentially no recourse if a major defect gets missed during the visit. This matters even more in Indiana than in licensed states, since there's no state board to fall back on either if something goes wrong.</p>`
+      html: `<p>Any inspector unwilling to show proof of E&amp;O and general liability insurance is a hard pass, no exceptions. Without it, you have essentially no recourse if a major defect gets missed during the visit. Indiana requires every licensed inspector to carry at least $100,000 in general liability coverage, but E&amp;O — the coverage for missed defects — isn't part of the state requirement, so ask about it separately.</p>`
     },
     {
       h2: "2–3. Vague pricing and no sample report available",
@@ -528,7 +543,7 @@ module.exports = [
     {
       h2: "About their credentials and coverage",
       html: `<ul>
-        <li><strong>Which certification do you hold — InterNACHI, ASHI, or another?</strong> Since Indiana doesn't license inspectors, this is your main quality signal and worth confirming is current, not expired.</li>
+        <li><strong>What's your Indiana license number?</strong> Indiana requires home inspectors to be state-licensed — look the number up on the state's free license search to confirm it's active. Voluntary credentials like InterNACHI or ASHI membership are a useful extra on top of that.</li>
         <li><strong>Do you carry E&amp;O and general liability insurance?</strong> A confident "yes" with an offer to show proof unprompted is the right answer here.</li>
         <li><strong>How many inspections have you completed?</strong> There's no magic number that guarantees quality, but hesitation to answer plainly is a bad sign either way.</li>
       </ul>`
@@ -564,7 +579,7 @@ module.exports = [
     {
       h2: "Key takeaways",
       html: `<ul>
-        <li>Ask about certification, experience, and insurance before anything else — these matter more in Indiana since there's no state license.</li>
+        <li>Confirm the inspector's Indiana license and insurance before anything else, then ask about experience and voluntary certifications.</li>
         <li>Get a full, all-in quote covering add-ons like radon and sewer scope, not just the base inspection price.</li>
         <li>A same-day, photo-rich digital report is standard practice locally, so anything less is worth questioning.</li>
         <li>Confirm you're welcome to attend and that follow-up questions after the report are included, not billed separately.</li>

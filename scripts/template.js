@@ -60,6 +60,7 @@ ${renderIconTags()}
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/assets/style.css" />
+  <link rel="stylesheet" href="/assets/conversion.css" />
 ${extraSchema || ''}`;
 }
 
@@ -75,6 +76,7 @@ function renderHeader() {
           <div class="menu-dropdown" id="menuDropdown" role="menu">
             <a href="/">Home</a>
             <a href="/#services">Services</a>
+            <a href="/#pricing">Pricing</a>
             <a href="/#areas">Service Areas</a>
             <a href="/#quote">Get a Quote</a>
             <a href="/blog/">Blog</a>
@@ -158,10 +160,86 @@ function renderMenuScript() {
   </script>`;
 }
 
+// ── Conversion components (styles in assets/conversion.css) ──
+
+const PHONE_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></svg>';
+
+// Fixed bottom bar on phones. quoteHref is "#quote" on pages that carry the
+// form and "/#quote" elsewhere (blog).
+function renderMobileCallBar(quoteHref) {
+  return `  <!-- mobile-cta-bar:start -->
+  <nav class="mobile-cta-bar" aria-label="Call or request a quote">
+    <a href="tel:${config.phoneTel}" class="mcb-btn mcb-call">${PHONE_ICON}Call ${config.phoneDisplay}</a>
+    <a href="${quoteHref}" class="mcb-btn mcb-quote">Free Quote</a>
+  </nav>
+  <!-- mobile-cta-bar:end -->`;
+}
+
+function renderHeroPrice() {
+  return `<!-- hero-price:start --><p class="hero-price">Flat-rate inspections from <strong>$${config.pricing.fromPrice}</strong> · <a href="#pricing">See all prices</a></p><!-- hero-price:end -->`;
+}
+
+function renderPricingSection(cityName) {
+  const p = config.pricing;
+  const row = (label, note, price) => {
+    const long = price.length > 14 ? ' class="price-long"' : '';
+    const noteHtml = note ? `<span class="price-note">${escapeHtml(note)}</span>` : '';
+    return `            <tr><th scope="row">${escapeHtml(label)}${noteHtml}</th><td${long}>${escapeHtml(price)}</td></tr>`;
+  };
+  const tiers = p.homeTiers.map(t => row(t.size, '', t.price)).join('\n');
+  const others = p.otherInspections.map(o => row(o.name, o.note, o.price)).join('\n');
+  const addOns = p.addOns.map(a =>
+    `            <tr><th scope="row">${escapeHtml(a.name)}<span class="price-note">${escapeHtml(a.note)}</span></th><td>${escapeHtml(a.withInspection)}</td><td>${escapeHtml(a.standalone)}</td></tr>`
+  ).join('\n');
+  return `<!-- pricing:start -->
+  <section class="section pricing-section" id="pricing">
+    <div class="container text-center">
+      <h2 class="section-title">Home Inspection Prices in ${escapeHtml(cityName)}</h2>
+      <p class="section-sub">Flat rates, published up front. Find your home's size below — that's your price.</p>
+      <div class="pricing-grid">
+        <div class="price-card price-card--main">
+          <h3>Full Home Inspection</h3>
+          <p class="price-card-sub">Roof to foundation, with a written photo report</p>
+          <table class="price-table">
+            <tbody>
+${tiers}
+            </tbody>
+          </table>
+        </div>
+        <div class="price-card">
+          <h3>Other Inspections</h3>
+          <p class="price-card-sub">Condos, sellers, new builds and commercial</p>
+          <table class="price-table">
+            <tbody>
+${others}
+            </tbody>
+          </table>
+        </div>
+        <div class="price-card">
+          <h3>Add-On Tests</h3>
+          <p class="price-card-sub">Cheaper when booked with your inspection</p>
+          <table class="price-table">
+            <thead><tr><th scope="col">Test</th><th scope="col">With inspection</th><th scope="col">On its own</th></tr></thead>
+            <tbody>
+${addOns}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p class="price-fineprint">${escapeHtml(p.fineprint)} Prices effective ${escapeHtml(p.effective)}.</p>
+      <div class="price-cta">
+        <a href="tel:${config.phoneTel}" class="btn btn-primary">Call ${config.phoneDisplay} to Book</a>
+        <a href="#quote" class="price-quote-link">or request a booking online</a>
+      </div>
+    </div>
+  </section>
+  <!-- pricing:end -->`;
+}
+
 function renderCta() {
   return `      <div class="article-cta">
-        <h3>Get a Free Inspection Quote</h3>
-        <p>Serving ${escapeHtml(config.addressLocality)} and every surrounding suburb — call now or request a quote online.</p>
+        <h3>Flat-Rate Home Inspections from $${config.pricing.fromPrice}</h3>
+        <p>Serving ${escapeHtml(config.addressLocality)} and every surrounding suburb. <a href="/#pricing">See the full price list</a>, call now, or request a quote online.</p>
         <div class="cta-actions">
           <a href="tel:${config.phoneTel}" class="btn btn-primary">Call ${config.phoneDisplay}</a>
           <a href="/#quote" class="btn btn-outline">Request a Free Quote</a>
@@ -285,6 +363,8 @@ ${renderFooter()}
 
 ${renderMenuScript()}
 
+${renderMobileCallBar('/#quote')}
+
 </body>
 </html>
 `;
@@ -360,9 +440,11 @@ ${renderFooter()}
 
 ${renderMenuScript()}
 
+${renderMobileCallBar('/#quote')}
+
 </body>
 </html>
 `;
 }
 
-module.exports = { renderArticlePage, renderBlogIndexPage, renderIconTags, escapeHtml, readTimeFor, formatDate };
+module.exports = { renderArticlePage, renderBlogIndexPage, renderIconTags, escapeHtml, readTimeFor, formatDate, renderMobileCallBar, renderHeroPrice, renderPricingSection };

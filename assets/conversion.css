@@ -1,0 +1,89 @@
+/* ════════════════════════════════════════════════════════════
+   Conversion components shared by every page (homepage, city
+   pages, blog): hero price line, flat-rate Pricing section, and
+   the fixed mobile call bar. Markup is injected by
+   scripts/patch-hand-pages.js (top-level pages) and
+   scripts/template.js (blog); prices live in scripts/site-config.js.
+   Kept separate from style.css because index.html does not load
+   style.css (it carries its own inline copy).
+   ════════════════════════════════════════════════════════════ */
+
+/* ── Hero price line ── */
+.hero-price {
+  margin: 18px 0 14px;
+  line-height: 1.6;
+  font-size: 1.02rem;
+  color: rgba(255,255,255,.92);
+}
+.hero-price strong { font-size: 1.25rem; font-weight: 900; color: #fff; }
+.hero-price a { color: #fff; text-decoration: underline; text-underline-offset: 3px; font-weight: 700; white-space: nowrap; }
+
+/* ── Pricing section ── */
+.pricing-section { background: var(--light-bg, #F9FAFB); }
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 22px;
+  margin-top: 44px;
+  text-align: left;
+  align-items: start;
+}
+.price-card {
+  background: #fff;
+  border: 1.5px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 26px 22px 18px;
+}
+.price-card--main { border: 2px solid var(--brand, #374151); }
+.price-card h3 { font-size: 1.12rem; font-weight: 800; color: var(--dark, #2D3748); margin-bottom: 4px; }
+.price-card-sub { font-size: .86rem; color: #6B7280; margin-bottom: 14px; }
+.price-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.price-table th, .price-table td { padding: 11px 0; border-top: 1px solid #F0F1F3; vertical-align: top; }
+.price-table tr:first-child th, .price-table tr:first-child td { border-top: 0; }
+.price-table th { text-align: left; font-weight: 600; color: var(--dark, #2D3748); padding-right: 12px; }
+.price-table td { text-align: right; font-weight: 800; color: var(--dark, #2D3748); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.price-table td.price-long { white-space: normal; max-width: 150px; font-size: .84rem; }
+.price-table .price-note { display: block; font-weight: 400; font-size: .8rem; color: #6B7280; margin-top: 2px; }
+.price-table thead th { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; color: #6B7280; padding-top: 0; text-align: right; }
+.price-table thead th:first-child { text-align: left; }
+.price-table thead + tbody tr:first-child th, .price-table thead + tbody tr:first-child td { border-top: 1px solid #F0F1F3; }
+.price-fineprint { max-width: 720px; margin: 26px auto 0; font-size: .84rem; color: #6B7280; line-height: 1.6; }
+.price-cta { margin-top: 22px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; align-items: center; }
+.price-cta a.price-quote-link { font-weight: 700; color: var(--brand, #374151); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ── Mobile call bar (fixed to the bottom on phones) ── */
+.mobile-cta-bar { display: none; }
+@media (max-width: 768px) {
+  .mobile-cta-bar {
+    display: flex;
+    gap: 10px;
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 300;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: #1F2937;
+    box-shadow: 0 -4px 18px rgba(0,0,0,.25);
+  }
+  .mcb-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 50px;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .mcb-call { flex: 1.6; background: #16A34A; color: #fff; }
+  .mcb-call:active { background: #15803D; }
+  .mcb-call svg { width: 20px; height: 20px; flex-shrink: 0; }
+  .mcb-quote { background: #fff; color: #1F2937; }
+  /* Keep the bar from covering the footer's last lines. */
+  body { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 360px) {
+  .mcb-btn { font-size: .9rem; }
+}

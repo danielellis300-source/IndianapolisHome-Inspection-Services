@@ -123,7 +123,74 @@ function applyConversionBlocks(content, cityName, log) {
   content = upsertBlock(content, 'mobile-cta-bar', renderMobileCallBar('#quote'), (c, html) =>
     c.replace(/(\n?)([ \t]*)<\/body>/, (m, nl) => `${nl}${html}\n</body>`), log);
 
+  content = applyFaqSchema(content, log);
+  content = applySearchSnippet(content, cityName, log);
+
   return content;
+}
+
+// Title + meta description as they appear in Google. Kept under Google's
+// display limits (~60 / ~158 chars) so the flat-rate price and phone number
+// aren't cut off, and built from site-config.js so they follow price changes.
+function applySearchSnippet(content, cityName, log) {
+  const from = `$${config.pricing.fromPrice}`;
+  const title = `Home Inspection in ${cityName}, IN — Flat Rate From ${from}`;
+  const desc = `Flat-rate home inspections in ${cityName}, IN from ${from}, with every price listed up front. Same-day reports, 7-day scheduling. Call ${config.phoneDisplay}.`;
+  if (title.length > 60) log.push(`WARNING title ${title.length} chars`);
+  if (desc.length > 158) log.push(`WARNING description ${desc.length} chars`);
+  const t = escapeHtml(title), d = escapeHtml(desc);
+  const before = content;
+  content = content
+    .replace(/<title>[^<]*<\/title>/, `<title>${t}</title>`)
+    .replace(/(<meta name="description" content=")[^"]*(")/, `$1${d}$2`)
+    .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${t}$2`)
+    .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${d}$2`)
+    .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${t}$2`)
+    .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${d}$2`);
+  if (content !== before) log.push('snippet');
+  return content;
+}
+
+// FAQPage JSON-LD built from the page's visible FAQ accordion, so the schema
+// can never drift from the text people see (Google requires them to match).
+// Any hand-written FAQPage block is replaced by the generated one.
+function applyFaqSchema(content, log) {
+  const plain = html => decodeEntities(html.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
+  const faqs = [...content.matchAll(/<button class="faq-question"[^>]*>([\s\S]*?)<\/button>[\s\S]*?class="faq-answer-inner">([\s\S]*?)<\/div>/g)]
+    .map(m => ({ q: plain(m[1]), a: plain(m[2]) }))
+    .filter(f => f.q && f.a);
+  if (!faqs.length) return content;
+
+  // Drop legacy hand-written FAQPage blocks (outside the generated markers).
+  const marked = /<!-- faq-schema:start -->[\s\S]*?<!-- faq-schema:end -->/;
+  const generated = content.match(marked);
+  const rest = generated ? content.replace(marked, '\u0000FAQ\u0000') : content;
+  let removed = 0;
+  let cleaned = rest.replace(/[ \t]*<script type="application\/ld\+json">([\s\S]*?)<\/script>\n?/g, (block, json) => {
+    try {
+      if (JSON.parse(json)['@type'] === 'FAQPage') { removed++; return ''; }
+    } catch (e) { /* leave unparseable blocks alone */ }
+    return block;
+  });
+  if (generated) cleaned = cleaned.replace('\u0000FAQ\u0000', generated[0]);
+  if (removed) log.push(`legacy-faq-schema(-${removed})`);
+
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(f => ({
+      "@type": "Question",
+      "name": f.q,
+      "acceptedAnswer": { "@type": "Answer", "text": f.a }
+    }))
+  };
+  const block = `<!-- faq-schema:start -->
+  <script type="application/ld+json">
+  ${JSON.stringify(schema, null, 2).replace(/<\//g, '<\\/').replace(/\n/g, '\n  ')}
+  </script>
+  <!-- faq-schema:end -->`;
+  return upsertBlock(cleaned, 'faq-schema', block, (c, html) =>
+    c.replace(/(\n?)([ \t]*)<\/head>/, (m, nl, ind) => `${nl}  ${html}\n${ind}</head>`), log);
 }
 
 function patchFile(file, city) {

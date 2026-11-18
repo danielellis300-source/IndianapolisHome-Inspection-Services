@@ -174,7 +174,7 @@ module.exports = [
     },
     {
       h2: "Why it matters more in older Indianapolis neighborhoods",
-      html: `<p>Homes built before the 1970s in areas like Irvington, Fountain Square, Meridian-Kessler, and older sections of <a href="/beech-grove">Beech Grove</a>, <a href="/speedway">Speedway</a>, and Old Town <a href="/greenwood">Greenwood</a> often still have original clay tile or cast iron sewer laterals. Clay tile is prone to root intrusion at the joints as tree roots seek out moisture, and cast iron corrodes and eventually collapses from the inside as decades of use wear down the pipe wall. Neither shows up on a visual inspection — the line is buried and the yard looks fine right up until it isn't, sometimes for years after the problem actually starts.</p>`
+      html: `<p>Homes built before the 1970s in areas like Irvington, Fountain Square, Meridian-Kessler, and older sections of <a href="/beech-grove">Beech Grove</a>, <a href="/speedway">Speedway</a>, and Old Town <a href="/greenwood">Greenwood</a> — along with older homes in the Village of <a href="/zionsville">Zionsville</a>, around downtown <a href="/noblesville">Noblesville</a>, and in the historic cores of <a href="/mooresville">Mooresville</a> and <a href="/shelbyville">Shelbyville</a> — often still have original clay tile or cast iron sewer laterals. Clay tile is prone to root intrusion at the joints as tree roots seek out moisture, and cast iron corrodes and eventually collapses from the inside as decades of use wear down the pipe wall. Neither shows up on a visual inspection — the line is buried and the yard looks fine right up until it isn't, sometimes for years after the problem actually starts.</p>`
     },
     {
       h2: "What a bad line actually costs to fix",
@@ -272,7 +272,7 @@ module.exports = [
     },
     {
       h2: "The one-year warranty inspection",
-      html: `<p>Many buyers skip this, and it's a mistake. Scheduling a follow-up inspection close to the one-year builder warranty deadline catches settling cracks, HVAC issues that only show up after a full heating and cooling season of real use, and drainage problems that only appear after real rain events — all while they're still the builder's responsibility to fix at no cost to you.</p>
+      html: `<p>Many buyers skip this, and it's a mistake. Scheduling a follow-up inspection close to the one-year builder warranty deadline catches settling cracks, HVAC issues that only show up after a full heating and cooling season of real use, and drainage problems that only appear after real rain events — all while they're still the builder's responsibility to fix at no cost to you. It's especially worth doing in suburbs where new subdivisions are still going up, like <a href="/brownsburg">Brownsburg</a>, <a href="/avon">Avon</a> and <a href="/noblesville">Noblesville</a>.</p>
       <p>For a full breakdown of what's included in any inspection's scope, phase-based or otherwise, see our guide to <a href="/blog/what-does-a-home-inspection-cover">what a standard home inspection covers</a>.</p>`
     },
     {
@@ -350,11 +350,11 @@ module.exports = [
     },
     {
       h2: "Why that matters here specifically",
-      html: `<p>The EPA's radon zone map places most of central Indiana — including Marion, Hamilton, Boone, Hendricks, Johnson, and Hancock counties — in <strong>Zone 1</strong>, the highest radon potential category in the country. That doesn't mean every home tests high, but it means the baseline risk locally is well above the national average, which is exactly the scenario where skipping the test to save money is the wrong call.</p>`
+      html: `<p>The EPA's radon zone map places most of central Indiana — including Marion, Hamilton, Boone, Hendricks, Johnson, and Hancock counties — in <strong>Zone 1</strong>, the highest radon potential category in the country. That doesn't mean every home tests high, but it means the baseline risk locally is well above the national average, which is exactly the scenario where skipping the test to save money is the wrong call. That covers fast-growing suburbs like <a href="/noblesville">Noblesville</a> in Hamilton County, <a href="/zionsville">Zionsville</a> in Boone County, and <a href="/avon">Avon</a> and <a href="/brownsburg">Brownsburg</a> in Hendricks County.</p>`
     },
     {
       h2: "Radon doesn't correlate with how the house looks",
-      html: `<p>This is the detail that surprises most buyers: radon levels have essentially nothing to do with the home's age, condition, or price point. A beautifully renovated home in <a href="/carmel">Carmel</a>, a dated fixer-upper in <a href="/lawrence">Lawrence</a>, and a mid-century bungalow on a masonry block foundation in <a href="/speedway">Speedway</a> can all test high alike, because radon enters through soil gas and foundation cracks rather than through anything visible during a normal walkthrough. The only way to actually know is to run the 48-hour test.</p>`
+      html: `<p>This is the detail that surprises most buyers: radon levels have essentially nothing to do with the home's age, condition, or price point. A beautifully renovated home in <a href="/carmel">Carmel</a>, a dated fixer-upper in <a href="/lawrence">Lawrence</a>, and a mid-century bungalow on a masonry block foundation in <a href="/speedway">Speedway</a> can all test high alike, because radon enters through soil gas and foundation cracks rather than through anything visible during a normal walkthrough. The only way to actually know is to run the 48-hour test — and that applies just as much to a farmhouse outside <a href="/mooresville">Mooresville</a> or a historic home near downtown <a href="/shelbyville">Shelbyville</a> as it does to a house in Indianapolis.</p>`
     },
     {
       h2: "What to do if you're buying without a test",

@@ -926,7 +926,8 @@ module.exports = [
   sections: [
     {
       h2: "First, separate the routine from the serious",
-      html: `<p>Every inspection report lists dozens of small items — a loose handrail, a GFCI outlet that needs replacing, a bit of minor caulking. That's completely normal and not a reason to panic on its own. What actually matters are safety issues, structural concerns, and major system failures involving the roof, HVAC, electrical panel, or foundation. Read the report closely with your agent and, ideally, follow up with a call to the inspector directly to sort routine maintenance items from the handful that actually change your decision about the purchase.</p>`
+      html: `<p>Every inspection report lists dozens of small items — a loose handrail, a GFCI outlet that needs replacing, a bit of minor caulking. That's completely normal and not a reason to panic on its own. What actually matters are safety issues, structural concerns, and major system failures involving the roof, HVAC, electrical panel, or foundation. Read the report closely with your agent and, ideally, follow up with a call to the inspector directly to sort routine maintenance items from the handful that actually change your decision about the purchase.</p>
+      <p>Daniel Ellis of Indianapolis Home Inspection Services was also quoted in Redfin's guide on <a href="https://www.redfin.com/blog/what-to-do-after-bad-home-inspection/" target="_blank" rel="noopener">what to do after a bad home inspection</a>, alongside other inspection professionals.</p>`
     },
     {
       h2: "Option 1: Request repairs",
